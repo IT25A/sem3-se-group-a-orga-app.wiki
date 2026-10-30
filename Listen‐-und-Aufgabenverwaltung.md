@@ -1,4 +1,3 @@
-# Listen und Aufgabenverwaltung
 
 Datei: taskAndListLogic.ts
 
