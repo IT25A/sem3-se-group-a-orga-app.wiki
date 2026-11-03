@@ -1,44 +1,36 @@
-Datei: displayEditigPage.ts
+Datei: listPage.ts
 
-Stand: 01.11.2026
+Stand: 03.11.2026
 
-Übersicht über Variablen und Funktionen :)
+Übersicht über exportierbare Variablen und Funktionen :)
 
-## Variablen:
+## Ergänzung zu den Funktionen
 
-| Name | Werte | Funktion |
-| ------------- | ------------- | ---------- |
-| sortableInstances | Sortable[] | Speichert alle initialisierten SortableJS-Instanzen, damit diese bei Bedarf zerstört werden können. |
-
-## Funktionen
-
-### Listen-Seite verwalten
+### Funktionen zur Darstellung von Listen
 
 | Name | Parameter | Rückgabewert | Export | Beschreibung |
-| ------------- | ------------- | ------------- | ------------- | ------------- |
-| displayListPage() | Keine | void | Ja | Öffentliche Funktion zum Anzeigen der Listen-Seite. Ruft renderLists() auf. |
-| renderLists() | Keine | void | Nein | Erstellt die Listen-Übersicht im HTML-Container #app. Fügt eine Möglichkeit zum Erstellen neuer Listen hinzu, rendert alle vorhandenen Listen und initialisiert anschließend SortableJS. |
+|---|---|---|---|---|
+| `renderListByIdInContainer` | `id: string`, `container: HTMLDivElement`, `clear: boolean` | `void` | Ja | Rendert eine bestimmte Liste innerhalb eines übergebenen HTML-Containers. Optional kann der Container vorher geleert und die Sortierfunktion zurückgesetzt werden. |
 
-### Listen darstellen
-
-| Name | Parameter | Rückgabewert | Export | Beschreibung |
-| ------------- | ------------- | ------------- | ------------- | ------------- |
-| renderListByIdInContainer() | id: string, container: HTMLDivElement, clear: boolean | void | Ja | Rendert eine bestimmte Liste anhand ihrer ID innerhalb eines übergebenen HTML-Containers. Zeigt Titel, Beschreibung, Aufgabenanzahl, Fortschritt und die enthaltenen Aufgaben an. Bei clear = true wird der Container vorher geleert. |
-
-### Aufgaben darstellen und verwalten
+### Interne Funktionen zur Darstellung und Sortierung
 
 | Name | Parameter | Rückgabewert | Export | Beschreibung |
-| ------------- | ------------- | ------------- | ------------- | ------------- |
-| initializeSortables() | Keine | void | Nein | Initialisiert SortableJS für alle Elemente mit der Klasse .sortable-list. Ermöglicht das Verschieben von Aufgaben zwischen Listen. Aktualisiert bei einem Listenwechsel die Zuordnungen und rendert die aktuelle Seite neu. |
-| destroySortables() | Keine | void | Nein | Zerstört alle gespeicherten SortableJS-Instanzen und leert anschließend das Array sortableInstances. |
+|---|---|---|---|---|
+| `destroySortables` | Keine | `void` | Nein | Zerstört alle aktuell gespeicherten SortableJS-Instanzen und leert das Array `sortableInstances`. |
+| `initializeSortables` | Keine | `void` | Nein | Initialisiert SortableJS für alle Elemente mit der Klasse `.sortable-list`. Ermöglicht das Verschieben von Aufgaben zwischen Listen. |
+| `renderLists` | Keine | `void` | Nein | Rendert alle vorhandenen Listen im Element `#app`. Fügt außerdem die Möglichkeit hinzu, neue Listen zu erstellen, und initialisiert anschließend die Sortierfunktion. |
 
-### Hinweise zur Funktionalität
+## Ergänzungen zur Funktionalität
 
-- **Listen erstellen:** Über das Element "neue Liste" wird ein Dialog geöffnet. Nach der Eingabe werden Titel und Beschreibung übernommen und die Listenübersicht neu gerendert.
-- **Aufgaben hinzufügen:** Über das Plus-Element am Ende einer Liste kann eine neue Aufgabe erstellt und der jeweiligen Liste zugeordnet werden.
-- **Aufgaben löschen:** Über den Minus-Button wird der Löschdialog für eine Aufgabe geöffnet.
-- **Aufgaben erledigen:** Über die Checkbox kann der Erledigungsstatus einer Aufgabe geändert werden.
-- **Aufgabendetails anzeigen:** Über den Plus-Button können Beschreibung, Priorität, Komplexität und Zeitaufwand ein- und ausgeblendet werden.
-- **Aufgaben verschieben:** SortableJS ermöglicht das Verschieben von Aufgaben zwischen verschiedenen Listen. Dabei werden die Zuordnungen in beiden Listen aktualisiert.
-- **Fortschritt anzeigen:** Der Fortschritt einer Liste wird über calculateProgress() berechnet und in Prozent dargestellt.
-- **Seitenaktualisierung:** Nach Änderungen wird abhängig von currentPage entweder die Startseite oder die Listen-Seite neu gerendert.
+- `renderListByIdInContainer` ermöglicht es, eine einzelne Liste auch außerhalb der regulären Listenansicht darzustellen.
+- Über den Parameter `clear` wird festgelegt, ob der Container vor dem Rendern geleert und die bisherige Sortierfunktion zerstört werden soll.
+- Jede Liste wird als `section` mit der Klasse `.list-card` dargestellt.
+- Die Aufgaben einer Liste werden in einer sortierbaren Liste mit der Klasse `.sortable-list` angezeigt.
+- Aufgaben können über eine Checkbox als erledigt markiert werden.
+- Über die Schaltfläche zum Auf- und Zuklappen können zusätzliche Aufgabendetails angezeigt werden. Dazu gehören Beschreibung, Priorität, Komplexität und geschätzter Zeitaufwand.
+- Über die Bearbeiten- und Löschen-Schaltflächen werden die entsprechenden Dialoge aus `dialogs.ts` geöffnet.
+- Nach Änderungen wird abhängig von `currentPage` entweder `renderHomePage()` oder `renderLists()` aufgerufen, um die Ansicht zu aktualisieren.
+- Über das Plus-Element mit der Klasse `.add-task-item` können neue Aufgaben erstellt und der jeweiligen Liste hinzugefügt werden.
+- Die Drag-and-drop-Funktion verwendet die SortableJS-Gruppe `aufgaben`. Dadurch können Aufgaben zwischen verschiedenen Listen verschoben werden.
+- Beim Verschieben zwischen zwei Listen wird die Aufgabe mit `addTaskToList` der neuen Liste hinzugefügt und mit `removeTaskFromList` aus der ursprünglichen Liste entfernt.
+- Das Element `.add-task-item` wird durch die Sortierfunktion herausgefiltert und kann somit nicht versehentlich verschoben werden.
