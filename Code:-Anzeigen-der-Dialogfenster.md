@@ -18,11 +18,20 @@ Stand: 01.11.2026
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | showDialogNewList() | onCreate: (title: string, description: string) => void | void | Ja | Erstellt und öffnet einen Dialog zum Anlegen einer neuen Liste. Der Benutzer kann Titel und Beschreibung eingeben. Nach erfolgreicher Eingabe werden beide Werte über den Callback onCreate an die aufrufende Funktion übergeben. |
 
-### Aufgaben löschen
+### Löschen
 
 | Name | Parameter | Rückgabewert | Export | Beschreibung |
-| ------------- | ------------- | ------------- | ------------- | ------------- |
-| showDialogDeleteTask() | taskId: string, listId: string, onCreate: () => void | void | Ja | Öffnet einen Bestätigungsdialog zum Löschen einer Aufgabe. Der Benutzer kann entscheiden, ob die Aufgabe nur aus der aktuellen Liste oder vollständig aus allen Listen und dem Backlog entfernt werden soll. Nach der Aktion wird der Callback onCreate aufgerufen. |
+|---|---|---|---|---|
+| `showDialogDeleteList` | `listId: string`, `onCreate: () => void` | `void` | Ja | Öffnet einen Bestätigungsdialog zum Löschen einer Liste. Der Nutzer kann wählen, ob nur die Liste gelöscht werden soll oder zusätzlich alle Aufgaben, die ausschließlich zu dieser Liste gehören. |
+| `showDialogDeleteTask` | `taskId: string`, `listId: string`, `onCreate: () => void` | `void` | Ja | Öffnet einen Bestätigungsdialog zum Löschen einer Aufgabe. Der Nutzer kann die Aufgabe nur aus der aktuellen Liste entfernen oder vollständig aus allen Listen löschen. |
+
+### Dialoge zum Bearbeiten
+
+| Name | Parameter | Rückgabewert | Export | Beschreibung |
+|---|---|---|---|---|
+| `showDialogEditTask` | `taskId: string`, `listId: string`, `onCreate: (taskId: string, listId: string, title: string, description: string, priority: 'klein' \| 'mittel' \| 'hoch', complexity: 'einfach' \| 'mittel' \| 'schwierig', timeEstimate: 'kurz' \| 'mittel' \| 'lang', dueDate?: Date) => void` | `void` | Ja | Öffnet einen Dialog zum Bearbeiten einer bestehenden Aufgabe. Titel, Beschreibung, Fälligkeitsdatum, Priorität, Komplexität und geschätzte Dauer können geändert werden. Die Änderungen werden über den Callback `onCreate` weitergegeben. |
+| `showDialogEditList` | `listId: string`, `onCreate: (listId: string, title: string, description: string) => void` | `void` | Ja | Öffnet einen Dialog zum Bearbeiten einer bestehenden Liste. Titel und Beschreibung können geändert werden. Die neuen Werte werden über den Callback `onCreate` weitergegeben. |
+
 
 ## Hinweise zur Funktionalität
 
