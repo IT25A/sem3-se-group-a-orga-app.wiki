@@ -9,12 +9,11 @@ Die Timer-Funktion der OrgaAPP ermöglicht es Nutzern, vordefinierte Countdown-T
 
 ### Vordefinierte Timer
 
-Es stehen vier Countdown-Timer zur Verfügung:
+Es stehen drei Countdown-Timer zur Verfügung:
 
 * 5 Minuten
 * 30 Minuten
 * 60 Minuten
-* 5 Sekunden
 
 Die Timer verfügen über folgende Funktionen:
 
