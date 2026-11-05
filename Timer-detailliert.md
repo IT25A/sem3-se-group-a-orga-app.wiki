@@ -19,12 +19,12 @@ public/ | Audiodateien, die im Browser über Pfade wie /audio1.mp3 geladen werde
 <html>
 <body>
 <!--StartFragment--><p data-pm-slice="1 1 []"><strong><span>Entscheidend:</span></strong><span> </span><code dir="ltr"><span>initEigenerWecker()</span></code><span> und die übrigen EventListener müssen </span><strong><span>nach</span></strong><span> </span><code dir="ltr"><span>innerHTML = renderTimer()</span></code><span> ausgeführt werden. Andernfalls ist der Button noch nicht im DOM vorhanden. Im Projekt führte das zuvor zu:</span></p><pre dir="ltr"><code dir="ltr"><span>Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')</span></code></pre><h2><span>3. Vordefinierte Timer</span></h2>
-Timer | Anfangswert | Anzeige-ID | Buttons
--- | -- | -- | --
-Timer 1 | 5 Minuten | countdown-display1 | starten-btn1, stoppen-btn1, reseten-btn1
-Timer 2 | 30 Minuten | countdown-display2 | starten-btn2, stoppen-btn2, reseten-btn2
-Timer 3 | 60 Minuten | countdown-display3 | starten-btn3, stoppen-btn3, reseten-btn3
-Timer 4 | 5 Sekunden | countdown-display4 | starten-btn4, stoppen-btn4, reseten-btn4
+Timer   | Anfangswert | Anzeige-ID        | Buttons
+--      | --          | --                | --
+Timer 1 | 5 Minuten   | countdown-display1 | starten-btn1, stoppen-btn1, reseten-btn1
+Timer 2 | 30 Minuten  | countdown-display2 | starten-btn2, stoppen-btn2, reseten-btn2
+Timer 3 | 60 Minuten  | countdown-display3 | starten-btn3, stoppen-btn3, reseten-btn3
+Timer 4 | 5 Sekunden  | countdown-display4 | starten-btn4, stoppen-btn4, reseten-btn4
 
 <h3><span>Starten, Stoppen, Resetten</span></h3><ul data-spread="false"><li><p><strong><span>Starten:</span></strong><span> Ein </span><code dir="ltr"><span>setInterval(..., 1000)</span></code><span> reduziert die verbleibenden Sekunden ungefähr einmal pro Sekunde.</span></p></li><li><p><strong><span>Stoppen:</span></strong><span> Mit </span><code dir="ltr"><span>clearInterval(...)</span></code><span> wird das laufende Intervall beendet; der Sekundenstand bleibt für das Fortsetzen erhalten.</span></p></li><li><p><strong><span>Resetten:</span></strong><span> Der Sekundenstand wird auf den ursprünglichen Anfangswert zurückgesetzt und die Anzeige aktualisiert.</span></p></li><li><p><strong><span>Beim Ablauf:</span></strong><span> Das Intervall wird beendet. Beim 5-Sekunden-Timer wurde zudem ein Alarmton mit Meldung implementiert. Für andere Timer sind die jeweiligen Alarmaufrufe im Code zu prüfen.</span></p></li></ul><p><span>Beispiel für die Button-Verknüpfung von Timer 4 in </span><code dir="ltr"><span>main.ts</span></code><span>:</span></p><pre dir="ltr"><code dir="ltr"><span>document.getElementById("starten-btn4")
     ?.addEventListener("click", startTimer4);
