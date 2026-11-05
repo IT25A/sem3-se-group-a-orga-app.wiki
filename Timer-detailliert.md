@@ -1,12 +1,13 @@
 <html>
 <body>
 <!--StartFragment--><h2 data-pm-slice="1 1 []"><span>1. Überblick</span></h2><p><span>Die Timer-Seite der OrgaAPP bietet vier vordefinierte Countdowns und einen benutzerdefinierten Wecker. Nutzer können die Countdowns starten, stoppen und zurücksetzen. Für den eigenen Wecker wird ein Datum mit Uhrzeit gewählt; daraus berechnet die Anwendung die verbleibende Zeit.</span></p><p><strong><span>Technologien:</span></strong><span> TypeScript, HTML (dynamisch gerendert), CSS und Vite.</span></p><blockquote><p><strong><span>Stand dieser Dokumentation:</span></strong><span> Sie basiert auf dem bisher besprochenen Code. Die vollständige Implementierung aller Funktionen wurde nicht im Repository geprüft. Wo Details noch zu kontrollieren sind, ist dies gekennzeichnet.</span></p></blockquote><h2><span>2. Relevante Dateien und Zuständigkeiten</span></h2>
-Datei / Ort | Aufgabe
--- | --
-src/timer.ts | HTML für die Timer-Seite (renderTimer()), Countdown-Funktionen und Logik des eigenen Weckers.
-src/main.ts | Navigation zur Timer-Seite, Einfügen des HTML in #app, Registrierung der Klick-Events.
-CSS-Datei für die Timer-Seite | Layout und Design, insbesondere .timebody, .hero, .timer-container, .timebox, .wecker und .btn-65.
-public/ | Audiodateien, die im Browser über Pfade wie /audio1.mp3 geladen werden.
+
+| Datei / Ort | Aufgabe |
+|---|---|
+| `src/timer.ts` | HTML der Timer-Seite (`renderTimer()`), Countdown-Funktionen und Weckerlogik |
+| `src/main.ts` | Navigation, Einfügen des HTML in `#app` und Registrierung der EventListener |
+| CSS-Datei | Gestaltung der Timer-Seite, Buttons und Wecker |
+| `public/` | Speicherung der Audiodateien |
 
 <h3><span>Dynamischer Seitenaufbau</span></h3><p><code dir="ltr"><span>renderTimer()</span></code><span> gibt den HTML-Code als </span><strong><span>String</span></strong><span> zurück. Beim Klick auf den Navigationslink </span><code dir="ltr"><span>timer-link</span></code><span> wird die Seite in </span><code dir="ltr"><span>#app</span></code><span> eingesetzt:</span></p><pre dir="ltr"><code dir="ltr"><span>document.getElementById("timer-link")?.addEventListener("click", () =&gt; {
     document.getElementById("app")!.innerHTML = renderTimer();
@@ -19,6 +20,7 @@ public/ | Audiodateien, die im Browser über Pfade wie /audio1.mp3 geladen werde
 <html>
 <body>
 <!--StartFragment--><p data-pm-slice="1 1 []"><strong><span>Entscheidend:</span></strong><span> </span><code dir="ltr"><span>initEigenerWecker()</span></code><span> und die übrigen EventListener müssen </span><strong><span>nach</span></strong><span> </span><code dir="ltr"><span>innerHTML = renderTimer()</span></code><span> ausgeführt werden. Andernfalls ist der Button noch nicht im DOM vorhanden. Im Projekt führte das zuvor zu:</span></p><pre dir="ltr"><code dir="ltr"><span>Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')</span></code></pre><h2><span>3. Vordefinierte Timer</span></h2>
+
 Timer   | Anfangswert | Anzeige-ID        | Buttons
 --      | --          | --                | --
 Timer 1 | 5 Minuten   | countdown-display1 | starten-btn1, stoppen-btn1, reseten-btn1
@@ -41,6 +43,7 @@ anzeige.textContent =
 <html>
 <body>
 <!--StartFragment--><h3 data-pm-slice="1 1 []"><span>Intervall-Verwaltung</span></h3><p><span>Die Variable für die Intervall-ID wird mit </span><code dir="ltr"><span>null</span></code><span> initialisiert, zum Beispiel:</span></p><pre dir="ltr"><code dir="ltr"><span>let intervall4: ReturnType&lt;typeof setInterval&gt; | null = null;</span></code></pre><p><span>Vor dem Start wird geprüft, ob bereits ein Intervall läuft. Beim Stoppen oder Ablauf wird es mit </span><code dir="ltr"><span>clearInterval(intervall4!)</span></code><span> beendet und </span><code dir="ltr"><span>intervall4 = null</span></code><span> gesetzt. So werden parallele Intervalle für denselben Timer vermieden.</span></p><h2><span>4. Benutzerdefinierter Wecker</span></h2><h3><span>HTML-Elemente</span></h3><p><span>Die folgenden IDs werden im Code verwendet:</span></p>
+
 Element | ID
 -- | --
 Wecker-Container | wecker
